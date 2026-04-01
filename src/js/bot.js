@@ -156,7 +156,7 @@ function showTyping() {
   
   const avatar = document.createElement('div');
   avatar.className = 'bot-msg-avatar';
-  avatar.innerHTML = '<img src="./assets/images/ana-rodrigues.png" alt="Ana">';
+  avatar.innerHTML = `<img src="${anaAvatarURL}" alt="Ana">`;
   
   const div = document.createElement('div');
   div.className = 'bot-typing';
