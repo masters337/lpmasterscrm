@@ -247,76 +247,44 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   RESPONSIVO (MENORES QUE 880px)
+   RESPONSIVO (VISÃO ESPELHADA DO DESKTOP EM ESCALA REDUZIDA)
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 880px) {
-  /* Override inline style margin-top: -8rem set in HTML */
-  .integrations__hub {
-    height: auto;
-    margin-top: 2rem !important;
+  .integrations {
+    overflow: hidden; /* Previne scroll horizontal acidental */
+    /* NOVA ABORDAGEM: usar Flexbox para lidar com centralização de conteúdo maior que a tela limitando bugs bizarros */
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem 1.5rem;
-    padding: 0 0.5rem 1rem;
+    flex-direction: column;
+    align-items: center; /* Centraliza 100% de precisão o nosso SVG Gigante */
   }
 
-  /* Override inline styles on container and title */
+  /* Mantemos o título ocupando toda a tela que é do flex */
   .integrations > .container {
-    margin-top: 0 !important;
-    margin-bottom: 2rem !important;
-  }
-
-  .integrations__title {
-    font-size: clamp(1.8rem, 6vw, 2.5rem) !important;
-  }
-
-  .integrations__lines {
-    display: none;
-  }
-
-  .integrations__center-btn {
-    position: relative;
-    transform: none;
-    left: auto; top: auto;
-    order: -1;
-    margin-bottom: 1rem;
     width: 100%;
-    display: flex;
-    justify-content: center;
   }
 
-  .integrations__center-plate {
-    width: 160px;
-    height: 160px;
+  /* Mantemos o tamanho físico do desktop e apenas escalamos visualmente */
+  .integrations__hub {
+    width: 1100px !important;
+    height: 600px !important;
+    display: block !important; /* Força remoção do grid */
+    position: relative !important;
+    
+    /* Centralizado automaticamente pelo align-items: center do pai !*/
+    left: auto !important;
+    margin-left: 0 !important;
+    
+    /* Aplica escala reduzida baseada em 80% da largura da tela */
+    transform-origin: top center;
+    transform: scale(calc(80vw / 1100)) !important;
+    
+    /* Compensa o fundo falso que o elemento deixa ao sofrer scale */
+    margin-bottom: calc((600px * (80vw / 1100)) - 600px) !important;
+    margin-top: 2rem !important; /* Espaço pro título */
   }
 
-  .integrations__center-inner {
-    width: 116px;
-    height: 116px;
-  }
-
-  .integrations__center-inner img {
-    width: 60px;
-  }
-
-  .int-node {
-    position: relative;
-    transform: none;
-    left: auto; top: auto;
-    width: 80px;
-    text-align: center;
-  }
-
-  .int-node__icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.4rem;
-    margin: 0 auto;
-  }
-
-  .int-node__label {
-    font-size: 0.55rem;
+  /* Garante que botões e itens não sofram overrides indesejados caso algo vaze */
+  .integrations__title {
+    font-size: clamp(2rem, 6vw, 2.5rem) !important;
   }
 }
