@@ -241,24 +241,25 @@
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 880px) {
   .integrations {
-    overflow: hidden; /* Previne scroll horizontal */
+    overflow: hidden;
+    padding: 4rem 0 0;
   }
 
-  /* Mantemos o tamanho do desktop mas diminuímos o LAYOUT FÍSICO inteiramente com zoom */
   .integrations__hub {
     width: 1100px !important;
     height: 600px !important;
     display: block !important;
     position: relative !important;
-    
-    /* Centraliza o bloco nativamente na tela já estando reduzido pelo zoom */
     left: auto !important;
-    margin: 2rem auto 0 auto !important;
-    
-    /* Escala ajustada para TABLETS (~880px width) */
+    margin: -6rem auto -4rem auto !important;
     zoom: 0.7 !important;
     transform: none !important;
-    margin-bottom: 2rem !important; /* Margem normal agora que o tamanho em pixel deforma junto com o zoom */
+  }
+
+  .flickering-grid-canvas {
+    background-size: 100% 100%;
+    mask-image: radial-gradient(450px circle at center, white, transparent);
+    -webkit-mask-image: radial-gradient(450px circle at center, white, transparent);
   }
 }
 
@@ -268,14 +269,22 @@
    RESPONSIVO EXTREMO (MOBILE) - DIMINUIÇÃO DRASTICA 
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 500px) {
+  .integrations {
+    padding: 3rem 0 0;
+  }
+
   .integrations__hub {
-    /* Escala drástica: 1100 * 0.35 = 385px, cabendo exatamente no mobile.
-       Com Zoom, margens negativas e gambiarras não são necessárias e o Intersection Observer não buga. */
     zoom: 0.35 !important;
-    margin-bottom: 2rem !important;
+    margin: -12rem auto -8rem auto !important;
   }
   
   .integrations__title {
     font-size: clamp(1.8rem, 8vw, 2.2rem) !important;
+  }
+
+  .flickering-grid-canvas {
+    background-size: 100% 100%;
+    mask-image: radial-gradient(200px circle at center, white, transparent);
+    -webkit-mask-image: radial-gradient(200px circle at center, white, transparent);
   }
 }
