@@ -98,6 +98,7 @@
   font-weight: 700;
   flex-shrink: 0;
   overflow: hidden;
+  object-fit: cover;
 }
 
 .case__avatar img {

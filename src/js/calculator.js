@@ -90,26 +90,9 @@ function updateCalculator() {
   });
 
   const otherPrice = document.getElementById('calcOtherPrice');
-  const mastersPrice = document.getElementById('calcMastersPrice');
-  const savingsAmount = document.getElementById('calcSavings');
-  const savingsAnnual = document.getElementById('calcSavingsAnnual');
 
   if (otherPrice) {
     setAnimatedValue(otherPrice, totalOther, (val) => formatBRL(val) + '/mês');
-  }
-  
-  if (mastersPrice) {
-      mastersPrice.textContent = formatBRL(CRM_MASTERS_PRICE); // Constant
-  }
-
-  const monthlySavings = totalOther - CRM_MASTERS_PRICE;
-  const annualSavings = monthlySavings * 12;
-
-  if (savingsAmount) {
-    setAnimatedValue(savingsAmount, monthlySavings, (val) => `Economia de ${formatBRL(val)}/mês`);
-  }
-  if (savingsAnnual) {
-    setAnimatedValue(savingsAnnual, annualSavings, (val) => `${formatBRL(val)} economizados por ano`);
   }
 }
 
@@ -138,19 +121,6 @@ export function initCalculator() {
   if (otherPrice) {
       otherPrice.dataset.currentVal = totalInit;
       otherPrice.textContent = formatBRL(totalInit) + '/mês';
-  }
-
-  const savingsAmount = document.getElementById('calcSavings');
-  if (savingsAmount) {
-      savingsAmount.dataset.currentVal = totalInit - CRM_MASTERS_PRICE;
-      savingsAmount.textContent = `Economia de ${formatBRL(totalInit - CRM_MASTERS_PRICE)}/mês`;
-  }
-  
-  const savingsAnnual = document.getElementById('calcSavingsAnnual');
-  if (savingsAnnual) {
-      const anl = (totalInit - CRM_MASTERS_PRICE) * 12;
-      savingsAnnual.dataset.currentVal = anl;
-      savingsAnnual.textContent = `${formatBRL(anl)} economizados por ano`;
   }
 
   slider.addEventListener('input', updateCalculator);
