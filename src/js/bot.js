@@ -3,33 +3,35 @@
    100% front-end, embutido no código, funciona em produção.
    ═══════════════════════════════════════════════════════════════ */
 
-// ——— CONFIGURAÇÃO: SheetDB API ———
-const SHEETDB_URL = 'https://sheetdb.io/api/v1/abds52vufyflh';
+const SHEETDB_URL = '/api/webhook';
 
 // ——— FLUXO DE PERGUNTAS ———
 const STEPS = [
   {
     id: 'nome',
     type: 'text',
-    message: 'Empresas que usam nosso CRM estão vendendo até 300% mais com IA e automações. Quer descobrir como isso pode funcionar no seu negócio?\n\nQue bom ter você aqui! 🚀\n\nPara começar, qual é o seu nome completo?',
+    messages: [
+      'Empresas que usam nosso CRM estão vendendo até 300% mais com IA e automações. Quer descobrir como isso pode funcionar no seu negócio?',
+      'Que bom ter você aqui! 🚀 Para começar, qual é o seu nome completo?'
+    ],
     placeholder: 'Digite seu nome completo...',
   },
   {
     id: 'whatsapp',
     type: 'text',
-    message: 'Pronto {nome}, agora informe seu número de WhatsApp com DDD para podermos entrar em contato?',
+    message: 'Prazer, {nome}! Qual seu WhatsApp para contato?',
     placeholder: '(11) 99999-9999',
   },
   {
     id: 'email',
     type: 'text',
-    message: 'Excelente! Agora, qual o seu melhor e-mail?',
+    message: 'Perfeito! E qual seu melhor e-mail?',
     placeholder: 'seu@email.com',
   },
   {
     id: 'instagram',
     type: 'text',
-    message: 'E o @ do Instagram da sua empresa?',
+    message: 'Qual o @ do Instagram da sua empresa?',
     placeholder: '@suaempresa',
   },
   {
@@ -41,26 +43,26 @@ const STEPS = [
   {
     id: 'empresa',
     type: 'text',
-    message: 'Legal! E qual o nome da sua empresa?',
+    message: 'Qual o nome da sua empresa?',
     placeholder: 'Nome da empresa...',
   },
   {
     id: 'segmento',
     type: 'options',
-    message: 'Em qual segmento sua empresa atua?',
-    options: ['Infoprodutos', 'Agência', 'E-commerce', 'Saúde/Estética', 'Imobiliária', 'Educação', 'Outro'],
+    message: 'Em qual segmento a {empresa} atua?',
+    options: ['E-commerce', 'Serviços', 'Varejo Físico', 'Infoprodutos', 'Saúde/Estética', 'Educação', 'Imobiliário', 'Outro'],
   },
   {
     id: 'faturamento',
     type: 'options',
-    message: 'Qual a faixa de faturamento mensal da sua empresa?',
-    options: ['Até R$ 10 mil', 'R$ 10 mil a R$ 50 mil', 'R$ 50 mil a R$ 100 mil', 'R$ 100 mil a R$ 500 mil', 'Mais de R$ 500 mil'],
+    message: 'Qual a faixa de faturamento mensal do negócio?',
+    options: ['Até R$ 10 mil', 'R$ 10 mil - R$ 50 mil', 'R$ 50 mil - R$ 200 mil', 'R$ 200 mil - R$ 500 mil', 'Acima de R$ 500 mil'],
   },
   {
     id: 'equipe',
     type: 'options',
-    message: 'Com relação ao seu time, quantas pessoas atuam no setor comercial (vendas e atendimento)?',
-    options: ['1 a 5 pessoas', '6 a 15 pessoas', '16 a 40 pessoas', 'Mais de 40 pessoas'],
+    message: 'Quantas pessoas tem na equipe de vendas/atendimento?',
+    options: ['Só eu', '2 a 5 pessoas', '6 a 15 pessoas', '16 a 50 pessoas', 'Mais de 50'],
   },
   {
     id: 'sistema',
@@ -71,10 +73,13 @@ const STEPS = [
   {
     id: 'final',
     type: 'final',
-    message: 'Excelente, {nome}! 🎉\n\nObrigado pelas informações. Tem alguma dúvida ou gostaria de falar com nosso time comercial? Ou prefere ir direto para a contratação?',
+    messages: [
+      'Excelente, {nome}! 🎉 Obrigado pelas informações.',
+      'Tem alguma dúvida ou gostaria de falar com nosso time comercial? Ou prefere ir direto para a contratação?'
+    ],
     options: [
-      { label: 'Quero contratar agora — ir para pagamento', action: 'pay' },
-      { label: 'Tenho dúvidas, quero falar com o time comercial', action: 'talk' },
+      { label: 'Tenho dúvidas, quero falar com o time comercial', action: 'talk', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>' },
+      { label: 'Quero contratar agora — ir para pagamento', action: 'pay', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>' },
     ],
   },
 ];
@@ -98,7 +103,9 @@ function getEls() {
 
 // ——— HELPERS ———
 function replaceVars(text) {
-  return text.replace(/\{nome\}/g, leadData.nome || 'você');
+  let result = text.replace(/\{nome\}/g, leadData.nome || 'você');
+  result = result.replace(/\{empresa\}/g, leadData.empresa || 'sua empresa');
+  return result;
 }
 
 function scrollToBottom() {
@@ -110,10 +117,22 @@ function scrollToBottom() {
 
 function addBotMessage(text) {
   const { messages } = getEls();
+  
+  const wrapper = document.createElement('div');
+  wrapper.className = 'bot-msg-wrapper';
+  
+  const avatar = document.createElement('div');
+  avatar.className = 'bot-msg-avatar';
+  avatar.innerHTML = '<img src="./assets/images/ana-rodrigues.png" alt="Ana">';
+  
   const div = document.createElement('div');
   div.className = 'bot-msg bot-msg--bot';
   div.textContent = replaceVars(text);
-  messages.appendChild(div);
+  
+  wrapper.appendChild(avatar);
+  wrapper.appendChild(div);
+  
+  messages.appendChild(wrapper);
   scrollToBottom();
 }
 
@@ -128,11 +147,23 @@ function addUserMessage(text) {
 
 function showTyping() {
   const { messages } = getEls();
+  
+  const wrapper = document.createElement('div');
+  wrapper.className = 'bot-msg-wrapper';
+  wrapper.id = 'bot-typing-indicator';
+  
+  const avatar = document.createElement('div');
+  avatar.className = 'bot-msg-avatar';
+  avatar.innerHTML = '<img src="./assets/images/ana-rodrigues.png" alt="Ana">';
+  
   const div = document.createElement('div');
   div.className = 'bot-typing';
-  div.id = 'bot-typing-indicator';
   div.innerHTML = '<span class="bot-typing__dot"></span><span class="bot-typing__dot"></span><span class="bot-typing__dot"></span>';
-  messages.appendChild(div);
+  
+  wrapper.appendChild(avatar);
+  wrapper.appendChild(div);
+  
+  messages.appendChild(wrapper);
   scrollToBottom();
 }
 
@@ -173,8 +204,15 @@ function showFinalOptions(options) {
 
   options.forEach((opt) => {
     const btn = document.createElement('button');
-    btn.className = opt.action === 'pay' ? 'bot-final-btn bot-final-btn--primary' : 'bot-final-btn bot-final-btn--secondary';
-    btn.textContent = opt.label;
+    btn.className = opt.action === 'pay' ? 'bot-final-btn bot-final-btn--primary' : 'bot-final-btn bot-final-btn--outline';
+    
+    // Incluir o ícone, se existir, e o texto
+    if (opt.icon) {
+      btn.innerHTML = `<span class="bot-final-btn__icon">${opt.icon}</span> ${opt.label}`;
+    } else {
+      btn.textContent = opt.label;
+    }
+    
     btn.addEventListener('click', () => {
       leadData.decisaoFinal = opt.label;
       addUserMessage(opt.label);
@@ -183,16 +221,16 @@ function showFinalOptions(options) {
       submitLead();
 
       if (opt.action === 'pay') {
-        // Redirecionar para pagamento (pode ser atualizado depois)
+        // Redirecionar para pagamento
         setTimeout(() => {
           addBotMessage('Redirecionando você para o pagamento... 🚀');
         }, 600);
       } else {
-        // Redirecionar para WhatsApp do comercial
+        // Redirecionar comercial
         setTimeout(() => {
           addBotMessage('Perfeito! Vou te conectar com nosso time agora mesmo. Redirecionando para o WhatsApp... 💬');
           setTimeout(() => {
-            window.open('https://wa.me/551100000000?text=Olá! Vim pelo site e gostaria de saber mais sobre o CRM Masters.', '_blank');
+            window.open('https://api.whatsapp.com/send/?phone=5511985498049&text=Ol%C3%A1%21+Preciso+de+ajuda+com+o+CRM+Masters&type=phone_number&app_absent=0', '_blank');
           }, 1500);
         }, 600);
       }
@@ -211,23 +249,45 @@ function showCurrentStep() {
 
   showTyping();
 
-  setTimeout(() => {
-    hideTyping();
-    addBotMessage(step.message);
+  const messagesToRun = step.messages || [step.message];
 
-    if (step.type === 'text') {
-      inputArea.classList.remove('hidden');
-      input.placeholder = step.placeholder || 'Digite aqui...';
-      input.value = '';
-      input.focus();
-    } else if (step.type === 'options') {
-      showOptions(step.options);
-    } else if (step.type === 'final') {
-      setTimeout(() => {
-        showFinalOptions(step.options);
-      }, 300);
+  // Helper para mostrar as mensagens sequencialmente
+  const showMessagesSequentially = (msgs, index) => {
+    if (index >= msgs.length) {
+      // Quando acabar de exibir as mensagens, mostra a UI
+      if (step.type === 'text') {
+        inputArea.classList.remove('hidden');
+        input.placeholder = step.placeholder || 'Digite aqui...';
+        input.value = '';
+        input.focus();
+      } else if (step.type === 'options') {
+        showOptions(step.options);
+      } else if (step.type === 'final') {
+        setTimeout(() => {
+          showFinalOptions(step.options);
+        }, 300);
+      }
+      return;
     }
-  }, 1000 + Math.random() * 500); // delay realista de "digitação"
+
+    // Mostra a mensagem atual
+    hideTyping();
+    addBotMessage(msgs[index]);
+
+    // Se houver mais mensagens, mostra o digitando e chama a próxima
+    if (index + 1 < msgs.length) {
+      showTyping();
+      setTimeout(() => {
+        showMessagesSequentially(msgs, index + 1);
+      }, 1000 + Math.random() * 500);
+    } else {
+      showMessagesSequentially(msgs, index + 1);
+    }
+  };
+
+  setTimeout(() => {
+    showMessagesSequentially(messagesToRun, 0);
+  }, 1000 + Math.random() * 500);
 }
 
 function handleAnswer(value) {

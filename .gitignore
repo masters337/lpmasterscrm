@@ -8,3 +8,6 @@ pesquisa-concorrentes.md
 *.log
 
 .vercel
+.env
+.env.local
+.env.*
