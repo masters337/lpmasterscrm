@@ -115,6 +115,8 @@ function scrollToBottom() {
   }, 50);
 }
 
+import anaAvatarURL from '../assets/images/ana-rodrigues.png';
+
 function addBotMessage(text) {
   const { messages } = getEls();
   
@@ -123,11 +125,11 @@ function addBotMessage(text) {
   
   const avatar = document.createElement('div');
   avatar.className = 'bot-msg-avatar';
-  avatar.innerHTML = '<img src="./assets/images/ana-rodrigues.png" alt="Ana">';
+  avatar.innerHTML = `<img src="${anaAvatarURL}" alt="Ana">`;
   
   const div = document.createElement('div');
   div.className = 'bot-msg bot-msg--bot';
-  div.textContent = replaceVars(text);
+  div.innerHTML = replaceVars(text);
   
   wrapper.appendChild(avatar);
   wrapper.appendChild(div);
