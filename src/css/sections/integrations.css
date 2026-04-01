@@ -16,6 +16,8 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
+  background-image: radial-gradient(rgba(96, 165, 250, 0.3) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
   mask-image: radial-gradient(450px circle at center, white, transparent);
   -webkit-mask-image: radial-gradient(450px circle at center, white, transparent);
 }
@@ -59,27 +61,7 @@
   z-index: 1;
 }
 
-/* Animação que faz as listras se moverem */
-.integrations__lines line,
-.integrations__lines polyline,
-.integrations__lines path {
-  animation: trace-flow 2s linear infinite;
-}
-
-/* Linhas da DIREITA fluem para a esquerda (pro centro) */
-.integrations__lines .int-line--right {
-  animation: trace-flow-reverse 2s linear infinite;
-}
-
-@keyframes trace-flow {
-  from { stroke-dashoffset: 28; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes trace-flow-reverse {
-  from { stroke-dashoffset: -28; }
-  to { stroke-dashoffset: 0; }
-}
+/* Animação que faz as listras se moverem foi removida para performance (estático) */
 
 /* ═══════════════════════════════════════════════════════════════
    BOTÃO CENTRAL Neumorphism Maior
