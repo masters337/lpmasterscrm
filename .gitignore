@@ -6,3 +6,5 @@ copy-original.md
 pesquisa-concorrentes.md
 .DS_Store
 *.log
+
+.vercel
