@@ -3,10 +3,8 @@
    100% front-end, embutido no código, funciona em produção.
    ═══════════════════════════════════════════════════════════════ */
 
-// ——— CONFIGURAÇÃO: Cole aqui a URL do webhook (Google Apps Script / Make / Zapier) ———
-const WEBHOOK_URL = '';
-// Exemplo Google Apps Script: 'https://script.google.com/macros/s/AKfycb.../exec'
-// Exemplo Make: 'https://hook.us1.make.com/...'
+// ——— CONFIGURAÇÃO: SheetDB API ———
+const SHEETDB_URL = 'https://sheetdb.io/api/v1/abds52vufyflh';
 
 // ——— FLUXO DE PERGUNTAS ———
 const STEPS = [
@@ -250,27 +248,34 @@ function handleAnswer(value) {
   }
 }
 
-// ——— SUBMIT TO GOOGLE SHEETS ———
+// ——— SUBMIT TO GOOGLE SHEETS VIA SHEETDB ———
 async function submitLead() {
   console.log('📋 Lead capturado:', leadData);
 
-  if (!WEBHOOK_URL) {
-    console.log('⚠️ WEBHOOK_URL não configurada. Configure a URL do webhook para enviar os dados.');
-    return;
-  }
-
   try {
-    await fetch(WEBHOOK_URL, {
+    const response = await fetch(SHEETDB_URL, {
       method: 'POST',
-      mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        ...leadData,
-        timestamp: new Date().toISOString(),
-        origem: window.location.href,
+        data: [{
+          Timestamp: new Date().toISOString(),
+          Nome: leadData.nome || '',
+          WhatsApp: leadData.whatsapp || '',
+          Email: leadData.email || '',
+          Instagram: leadData.instagram || '',
+          Funcao: leadData.funcao || '',
+          Empresa: leadData.empresa || '',
+          Segmento: leadData.segmento || '',
+          Faturamento: leadData.faturamento || '',
+          Equipe: leadData.equipe || '',
+          Sistema: leadData.sistema || '',
+          Decisao: leadData.decisaoFinal || '',
+          Origem: window.location.href,
+        }]
       }),
     });
-    console.log('✅ Lead enviado com sucesso!');
+    const result = await response.json();
+    console.log('✅ Lead enviado com sucesso!', result);
   } catch (err) {
     console.error('❌ Erro ao enviar lead:', err);
   }
