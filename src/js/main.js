@@ -6,6 +6,7 @@ import { initCounters } from './counter.js';
 import { initHeader } from './header.js';
 import { initCalculator } from './calculator.js';
 import { initPipeline } from './pipeline.js';
+import { initBot } from './bot.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
@@ -16,4 +17,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initCalculator();
   initPipeline();
+  initBot();
 });

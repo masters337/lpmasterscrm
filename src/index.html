@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="./css/sections/calculator.css" />
     <link rel="stylesheet" href="./css/sections/cta-final.css" />
     <link rel="stylesheet" href="./css/sections/footer.css" />
+    <link rel="stylesheet" href="./css/sections/bot.css" />
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
   </head>
@@ -53,7 +54,7 @@
         </nav>
         <div class="header__actions">
           <a href="https://app.masterscrm.com.br" class="btn btn-outline btn--sm">Entrar</a>
-          <a href="#pricing" class="btn btn-primary btn--sm">Comece Agora</a>
+          <a href="#" class="btn btn-primary btn--sm" data-bot-trigger>Comece Agora</a>
         </div>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
@@ -72,7 +73,7 @@
           <h1>De lead ignorado a<br /><span class="gradient-text">cliente fechado</span><br />Em 30 segundos pelo WhatsApp</h1>
           <p class="hero__sub">O único CRM com Inteligência Artificial que vende por você 24/7. Automatiza atendimentos, gera copys para seus anúncios, analisa seus clientes e fecha negócios por você.</p>
           <div class="hero__ctas">
-            <a href="#pricing" class="btn btn-primary btn--lg">Comece Agora <i class="ph ph-arrow-right btn-icon-animate"></i></a>
+            <a href="#" class="btn btn-primary btn--lg" data-bot-trigger>Comece Agora <i class="ph ph-arrow-right btn-icon-animate"></i></a>
           </div>
           <div class="hero__trust">
             <span style="display:flex;align-items:center;gap:4px;font-weight:700;"><i class="ph-bold ph-check" style="color:var(--green-cta)"></i> Implementação personalizada</span>
@@ -1035,7 +1036,7 @@
       <div class="container text-center">
         <h2 class="fade-up">Cada dia sem isso é um dia<br /><span style="color:var(--blue-bright)">vendendo menos do que você poderia</span></h2>
         <p class="cta-final__sub fade-up">Seu concorrente pode já estar usando IA. A diferença entre fechar em 30 segundos ou em 3 horas determina quem fica com o cliente.</p>
-        <a href="#pricing" class="btn btn-primary btn--lg fade-up">Comece agora <i class="ph ph-arrow-right btn-icon-animate"></i></a>
+        <a href="#" class="btn btn-primary btn--lg fade-up" data-bot-trigger>Comece agora <i class="ph ph-arrow-right btn-icon-animate"></i></a>
         <div class="cta-final__micro fade-up" style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;">
           <span style="display:flex;align-items:center;gap:4px;"><i class="ph-bold ph-check" style="color:var(--green-cta)"></i> Implementação personalizada</span>
           <span style="display:flex;align-items:center;gap:4px;"><i class="ph-bold ph-check" style="color:var(--green-cta)"></i> Suporte dedicado</span>
@@ -1104,6 +1105,26 @@
         </div>
       </div>
     </footer>
+
+    <!-- BOT MODAL -->
+    <div id="bot-overlay" class="bot-overlay"></div>
+    <div id="bot-modal" class="bot-modal">
+      <div class="bot-header">
+        <div class="bot-header__avatar">🤖</div>
+        <div class="bot-header__info">
+          <div class="bot-header__name">Ana • Consultora</div>
+          <div class="bot-header__status">Online agora</div>
+        </div>
+        <button id="bot-close" class="bot-header__close" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="bot-messages" id="bot-messages"></div>
+      <div class="bot-input-area" id="bot-input-area">
+        <input type="text" class="bot-input" id="bot-input" placeholder="Digite aqui..." autocomplete="off" />
+        <button class="bot-send-btn" id="bot-send-btn" aria-label="Enviar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
 
     <!-- FLOATING WHATSAPP -->
     <a href="https://wa.me/551100000000" class="float-whatsapp" target="_blank" aria-label="WhatsApp">
