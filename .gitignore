@@ -1,0 +1,8 @@
+node_modules/
+dist/
+docs/
+clickmax-copy.txt
+copy-original.md
+pesquisa-concorrentes.md
+.DS_Store
+*.log

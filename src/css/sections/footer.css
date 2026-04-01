@@ -1,0 +1,194 @@
+/* ── Footer ───────────────────────────────────────────── */
+.footer {
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  padding: 4rem 0 1.5rem;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer__brand img {
+  height: 28px;
+  margin-bottom: 0.85rem;
+  filter: brightness(10);
+}
+.footer__brand p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.65;
+  max-width: 260px;
+}
+
+.footer__col strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0.85rem;
+}
+
+.footer__col a {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.5rem;
+  transition: color 0.2s ease;
+}
+.footer__col a:hover {
+  color: #FFFFFF;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 0.5rem;
+}
+.footer__contact-item svg {
+  width: 14px;
+  height: 14px;
+  stroke: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer__bottom span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.footer__social {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.footer__social-btn {
+  width: 36px; /* Quadrado externo fixo */
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08); /* Cor neutra inicial */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  color: rgba(255, 255, 255, 0.6); /* Ícone neutro discreto */
+}
+
+.footer__social-btn i {
+  font-size: 1.45rem; /* Logo reduzido levemente para harmonia */
+  transition: all 0.3s ease;
+}
+
+.footer__social-btn:hover {
+  transform: translateY(-4px);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* ── Brand Colors APENAS no Hover ────────────────── */
+.footer__social-btn[data-brand="instagram"]:hover {
+  background: linear-gradient(135deg, #833AB4, #FD1D1D, #FCAF45);
+}
+.footer__social-btn[data-brand="linkedin"]:hover {
+  background: #0A66C2;
+}
+.footer__social-btn[data-brand="youtube"]:hover {
+  background: #FF0000;
+}
+.footer__social-btn[data-brand="tiktok"]:hover {
+  background: #000000;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.footer__social-btn[data-brand="whatsapp"]:hover {
+  background: #25D366;
+  animation: pulse-green 1.5s infinite;
+}
+
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* Footer contact Phosphor icon styles */
+.footer__contact-item i[class*="ph"] {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Floating WhatsApp ───────────────────────────────── */
+.float-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
+}
+.float-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+}
+
+.float-whatsapp__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #FA3E3E; /* Vermelho vivo como a notificação de sistema */
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  /* Borda removida conforme solicitado para ficar igual à referência */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,354 @@
+/* ── Buttons (Atoms) ─────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 30px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0;
+  position: relative;
+}
+
+.btn-primary {
+  background: var(--green-cta);
+  color: var(--text-on-cta);
+  box-shadow: var(--shadow-cta);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary::before,
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Camada 1 - Verde um pouco mais escueo */
+.btn-primary::before {
+  background: #1EBE5A;
+  transition-delay: 0.05s; /* Atraso quase imperceptível para fluidez */
+}
+
+/* Camada 2 - Verde mais fechado */
+.btn-primary::after {
+  background: #166534;
+}
+
+.btn-primary:hover::before,
+.btn-primary:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  background: var(--green-cta); /* Mantém o fundo base para evitar flashes */
+  box-shadow: 0 6px 28px rgba(37,211,102,0.45);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-cta);
+}
+
+.btn-secondary {
+  background: var(--blue-deep);
+  color: #FFFFFF;
+}
+.btn-secondary:hover {
+  background: #005289;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue-deep);
+  border: 1.5px solid var(--blue-deep);
+}
+.btn-outline:hover {
+  background: var(--blue-deep);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.8rem;
+}
+
+.btn--lg {
+  padding: 0.9rem 2.2rem;
+  font-size: 1rem;
+}
+
+/* ── Button Icon Animation ──────────────────────────── */
+.btn-icon-animate {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.btn:hover .btn-icon-animate {
+  transform: translateX(4px);
+}
+.btn i[class*="ph"] {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+/* ── Badge (Atoms) ───────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(0,102,161,0.07);
+  color: var(--blue-deep);
+  border: 1px solid rgba(0,102,161,0.12);
+  margin-bottom: 1rem;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Section Badge ───────────────────────────────────── */
+.section-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--blue-deep);
+  margin-bottom: 1rem;
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.card {
+  background: #FFFFFF;
+  border: var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* ── Card Dark ───────────────────────────────────────── */
+.card-dark {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-dark:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* ── Divider ─────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E5E9F0 20%, #E5E9F0 80%, transparent);
+  margin: 0;
+  border: none;
+}
+
+/* ── Gradient Text (Blue) ────────────────────────────── */
+.gradient-text {
+  background: var(--gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── MacBook Pro Mockup ──────────────────────────────── */
+.macbook-mockup {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  perspective: 2000px;
+}
+
+/* Moldura da tela (tampa do MacBook) */
+.macbook-mockup__screen-frame {
+  position: relative;
+  background: #121212;
+  border-radius: 18px 18px 0 0;
+  padding: 1.5% 1.5% 2%;
+  box-shadow: 
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 0 5px rgba(255,255,255,0.05),
+    0 -3px 15px rgba(0, 0, 0, 0.1),
+    0 15px 35px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* Notch / Câmera superior */
+.macbook-mockup__camera-notch {
+  position: absolute;
+  top: 1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 22px;
+  background: #121212;
+  border-radius: 0 0 8px 8px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.macbook-mockup__camera-notch::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #0f1c30;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: inset 0 0 2px rgba(255,255,255,0.2);
+}
+
+/* Tela interna que exibe a imagem */
+.macbook-mockup__screen {
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08); /* Borda muito suave do LCD */
+}
+
+/* Brilho cruzando a tela para realismo (Reflexo de vidro) */
+.macbook-mockup__screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.01) 40%,
+    rgba(255, 255, 255, 0) 50%
+  );
+  pointer-events: none;
+  transform: rotate(-15deg);
+}
+
+.macbook-mockup__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Base "Dobradiça" e Chassi inferior do MacBook */
+.macbook-mockup__base {
+  position: relative;
+  width: 114%;
+  height: 18px;
+  left: -7%;
+  background: linear-gradient(to bottom, #4a4a4a 0%, #2a2a2a 100%);
+  border-radius: 2px 2px 0 0;
+  display: flex;
+  justify-content: center;
+  margin-top: -2px;
+  z-index: 5;
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 -1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Reentrância central para abrir a tampa */
+.macbook-mockup__base-notch {
+  width: 140px;
+  height: 6px;
+  background: #1c1c1c;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Corpo de sustentação inferior */
+.macbook-mockup__base-bottom {
+  position: relative;
+  width: 114%;
+  left: -7%;
+  height: 8px;
+  background: linear-gradient(to bottom, #2a2a2a 0%, #151515 100%);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+/* Ajustes Responsive do Laptop */
+@media (max-width: 768px) {
+  .macbook-mockup {
+    width: 90%;
+  }
+  .macbook-mockup__camera-notch {
+    width: 80px;
+    height: 14px;
+  }
+  .macbook-mockup__screen-frame {
+    border-radius: 12px 12px 0 0;
+    padding: 2% 2% 2.5%;
+  }
+  .macbook-mockup__base,
+  .macbook-mockup__base-bottom {
+    width: 110%;
+    left: -5%;
+  }
+}
+
+
+/* ── Placeholder de imagem ───────────────────────────── */
+.img-placeholder {
+  background: var(--bg-secondary);
+  border: var(--border-lighter);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}

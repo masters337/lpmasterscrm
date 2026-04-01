@@ -1,0 +1,322 @@
+/* ═══════════════════════════════════════════════════════════════
+   INTEGRATIONS HUB Padrão Radial / Starburst (12 Conexões)
+   ═══════════════════════════════════════════════════════════════ */
+
+.integrations {
+  background: #07090f; /* Fundo escuro profundo real */
+  padding: 6rem 0 1rem; /* Reduzido o bottom para colar mais com a seção abaixo */
+  overflow: hidden;
+  position: relative;
+}
+
+.flickering-grid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(450px circle at center, white, transparent);
+  -webkit-mask-image: radial-gradient(450px circle at center, white, transparent);
+}
+
+/* Títulos */
+.integrations__title {
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.integrations__sub {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  max-width: 540px;
+  margin: 0 auto 0; /* Tirando toda a margem inferior para colar ainda mais */
+  line-height: 1.6;
+  position: relative;
+  z-index: 2; /* Garante que o texto fique acima de elementos do hub subindo */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HUB Area fixa responsiva p/ abrigar todo o sistema (960x600)
+   ═══════════════════════════════════════════════════════════════ */
+.integrations__hub {
+  position: relative;
+  width: 100%;
+  max-width: 1100px; /* Alinhado ao viewBox do SVG */
+  height: 600px;
+  margin: -9rem auto 0; /* Suga todos os 140px (8.75rem) de vazio inicial do viewBox do SVG */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SVG LINHAS (único SVG com as 3 linhas convergentes + glows)
+   ═══════════════════════════════════════════════════════════════ */
+.integrations__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animação que faz as listras se moverem */
+.integrations__lines line,
+.integrations__lines polyline,
+.integrations__lines path {
+  animation: trace-flow 2s linear infinite;
+}
+
+/* Linhas da DIREITA fluem para a esquerda (pro centro) */
+.integrations__lines .int-line--right {
+  animation: trace-flow-reverse 2s linear infinite;
+}
+
+@keyframes trace-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes trace-flow-reverse {
+  from { stroke-dashoffset: -28; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BOTÃO CENTRAL Neumorphism Maior
+   ═══════════════════════════════════════════════════════════════ */
+.integrations__center-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Brilho massivo atrás da plataforma */
+.integrations__center-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.25) 0%, transparent 60%);
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+/* PLATE EXTERNO (o buraco/berço afundado na escuridão) */
+.integrations__center-plate {
+  position: relative;
+  width: 220px; /* Bem maior agora */
+  height: 220px;
+  border-radius: 50%;
+  background: #0c0f16;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Sombreado simulando um rebaixo chanfrado e pesado (Neumorphism clássico) */
+  box-shadow: 
+    12px 12px 24px rgba(0, 0, 0, 0.8), 
+    -6px -6px 18px rgba(255, 255, 255, 0.03),
+    inset 6px 6px 12px rgba(0, 0, 0, 0.9),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.05);
+}
+
+/* PLATE INTERNO (o botão que ergue para frente com a logo) */
+.integrations__center-inner {
+  width: 160px; /* BEM MAIOR e de maior contato */
+  height: 160px;
+  border-radius: 50%;
+  
+  /* Efeito Esfera 3D hiper-realista (sobramento) */
+  background: radial-gradient(circle at 30% 30%, #2b354d 0%, #151a28 35%, #080a10 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  
+  /* Sobramento intenso: Brilhos em cima, Sombra pesada embaixo, e um Glow na borda */
+  box-shadow: 
+    inset 4px 4px 8px rgba(255, 255, 255, 0.15),
+    inset -10px -10px 24px rgba(0, 0, 0, 0.9),
+    10px 10px 30px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(59, 130, 246, 0.3);
+
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.integrations__center-btn:hover .integrations__center-inner {
+  transform: scale(1.05);
+  box-shadow: 
+    inset 2px 2px 6px rgba(255, 255, 255, 0.12),
+    inset -4px -4px 10px rgba(0, 0, 0, 0.6),
+    0 10px 25px rgba(59, 130, 246, 0.35);
+}
+
+/* Imagem da Logo Central */
+.integrations__center-inner img {
+  width: 85px; /* Logo maior, ganhando presença visual pesada */
+  height: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ÍCONES EXPLODIDOS (12 NODES RADIAIS)
+   ═══════════════════════════════════════════════════════════════ */
+.int-node {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%); /* Garante que o CENTRO do ícone sente na linha */
+  cursor: pointer;
+}
+
+/* Coordenadas em % da largura do hub (1100px) = alinhadas ao viewBox SVG */
+/* left% = (x_ponto_svgpoint / 1100) * 100% */
+
+/* LINHA SUPERIOR (top: 23.33% = 140/600) */
+.int-node[data-pos="wpp"]       { left: 2.5%;   top: 23.33%; } /* x=27   */
+.int-node[data-pos="insta"]     { left: 18.2%;  top: 31.67%; } /* Curva da diagonal */
+.int-node[data-pos="fb"]        { left: 81.8%;  top: 31.67%; } /* Curva da diagonal */
+.int-node[data-pos="google"]    { left: 97.5%;  top: 23.33%; } /* x=1073 */
+
+/* LINHA CENTRAL (top: 50% = 300/600) */
+.int-node[data-pos="email"]     { left: 2.5%;   top: 50%; }    /* x=27 coluna 1 */
+.int-node[data-pos="analytics"] { left: 27.27%; top: 50%; }    /* posição original (alinhado a x=300) */
+.int-node[data-pos="hubspot"]   { left: 72.73%; top: 50%; }    /* posição original (alinhado a x=800) */
+.int-node[data-pos="calendar"]  { left: 97.5%;  top: 50%; }    /* x=1073 coluna 4 */
+
+/* LINHA INFERIOR (top: 76.67% = 460/600) */
+.int-node[data-pos="telegram"]  { left: 2.5%;   top: 76.67%; } /* x=27   espelho de wpp    */
+.int-node[data-pos="sheets"]    { left: 18.2%;  top: 68.33%; } /* Curva da diagonal */
+.int-node[data-pos="webhooks"]  { left: 81.8%;  top: 68.33%; } /* Curva da diagonal */
+.int-node[data-pos="api"]       { left: 97.5%;  top: 76.67%; } /* x=1073 espelho de google */
+
+/* Reduzindo o tamanho dos ícones conforme pedido */
+.int-node__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #11141b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    4px 4px 10px rgba(0,0,0,0.5),
+    inset -1px -1px 2px rgba(255,255,255,0.05); /* Neumorphism sutil */
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.int-node__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+/* Hover Dynamics */
+.int-node:hover .int-node__icon {
+  transform: translateY(-5px) scale(1.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.6),
+    0 0 20px rgba(59, 130, 246, 0.15),
+    inset 0 1px 2px rgba(255,255,255,0.15);
+  background: #191e28;
+}
+
+.int-node:hover .int-node__label {
+  color: rgba(255,255,255,0.95);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVO (MENORES QUE 880px)
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 880px) {
+  /* Override inline style margin-top: -8rem set in HTML */
+  .integrations__hub {
+    height: auto;
+    margin-top: 2rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 0 0.5rem 1rem;
+  }
+
+  /* Override inline styles on container and title */
+  .integrations > .container {
+    margin-top: 0 !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .integrations__title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem) !important;
+  }
+
+  .integrations__lines {
+    display: none;
+  }
+
+  .integrations__center-btn {
+    position: relative;
+    transform: none;
+    left: auto; top: auto;
+    order: -1;
+    margin-bottom: 1rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .integrations__center-plate {
+    width: 160px;
+    height: 160px;
+  }
+
+  .integrations__center-inner {
+    width: 116px;
+    height: 116px;
+  }
+
+  .integrations__center-inner img {
+    width: 60px;
+  }
+
+  .int-node {
+    position: relative;
+    transform: none;
+    left: auto; top: auto;
+    width: 80px;
+    text-align: center;
+  }
+
+  .int-node__icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.4rem;
+    margin: 0 auto;
+  }
+
+  .int-node__label {
+    font-size: 0.55rem;
+  }
+}

@@ -1,0 +1,73 @@
+/* ── FAQ Section ──────────────────────────────────────── */
+.faq {
+  background: var(--bg-primary);
+}
+
+.faq h2 {
+  margin-bottom: 2.5rem;
+}
+
+.faq__list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faq__item {
+  border-bottom: var(--border-light);
+}
+.faq__item:first-child {
+  border-top: var(--border-light);
+}
+
+.faq__question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: left;
+  transition: color 0.2s ease;
+}
+.faq__question:hover {
+  color: var(--blue-deep);
+}
+
+.faq__icon {
+  font-size: 1.2rem;
+  color: var(--text-tertiary);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.faq__item.active .faq__icon {
+  transform: rotate(45deg);
+  color: var(--blue-deep);
+}
+
+.faq__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s ease;
+}
+
+.faq__item.active .faq__answer {
+  max-height: 200px;
+  padding-bottom: 1.2rem;
+}
+
+.faq__answer p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}

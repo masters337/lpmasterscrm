@@ -1,0 +1,174 @@
+/* ── Hero Section ─────────────────────────────────────── */
+.hero {
+  background:
+    radial-gradient(ellipse 700px 500px at 80% -5%, hsla(210, 90%, 88%, 0.5) 0%, transparent 65%),
+    linear-gradient(155deg, hsl(216, 80%, 94%) 0%, hsl(212, 50%, 98%) 60%, hsl(0, 0%, 100%) 100%);
+  padding: 6rem 0 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Orbe de luz lateral esquerdo */
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  left: -8%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, hsla(195, 85%, 78%, 0.15) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Grid Pattern Background (Linhas Pretas com Mask) ── */
+.hero::after { 
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px), 
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 10%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 80%);
+  display: block;
+}
+
+.hero .container { position: relative; z-index: 1; }
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.hero__content {
+  max-width: 720px;
+}
+
+.hero__content h1 {
+  margin-bottom: 1.25rem;
+}
+
+/* ── Hero Badge Animation ───────────────────────────── */
+.hero__content .badge svg {
+  animation: spin-clock 8s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes spin-clock {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero__sub {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto 2rem;
+  line-height: 1.75;
+}
+
+.hero__ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.hero__trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+/* ── Social Proof (Stars Layout) ────────────────────── */
+.hero__social-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+  background: var(--bg-dark);
+  padding: 0.55rem 1.4rem;
+  border-radius: 100px;
+  box-shadow: 0 4px 16px rgba(11,26,46,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero__stars {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: linear-gradient(to left, #FFD700 20%, rgba(255, 215, 0, 0.05) 95%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.25rem;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.hero__social-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.hero__social-text strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+
+/* ── MacBook AI Mockup (Sem Fundo) ─────────────── */
+.hero__mockup {
+  width: 100%;
+  max-width: 850px;
+  margin: -2.5rem auto 0;
+  position: relative;
+  z-index: 10;
+}
+
+.macbook-ai-mockup {
+  position: relative;
+  width: 100%;
+  /* Sombra para parecer que está flutuando/acomodado */
+  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.18)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.10));
+}
+
+.macbook-ai-mockup__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px; /* para não ficar reto caso fique com falhas na ponta */
+}
+
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    padding: 3.5rem 0 3rem;
+  }
+  .hero__ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero__trust {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

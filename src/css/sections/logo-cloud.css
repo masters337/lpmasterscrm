@@ -1,0 +1,116 @@
+.logo-cloud {
+  position: relative;
+  width: 100%;
+  padding: 1rem 0 2rem;
+  overflow: hidden;
+}
+
+.logo-cloud__title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logo-cloud__title span {
+  display: block;
+}
+
+.logo-cloud__title .text-muted {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.logo-cloud__title .text-main {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--blue-dark, #0f172a);
+  margin-top: 0.25rem;
+}
+
+/* Slider Track */
+.logo-cloud__slider {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 80px;
+  animation: scroll 40s linear infinite;
+}
+
+.logo-cloud__slider:hover {
+  animation-play-state: paused;
+}
+
+.logo-cloud__item {
+  flex-shrink: 0;
+  height: 60px; /* Aumentado consideravelmente para as novas logos */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-cloud__item img {
+  height: 100%;
+  width: auto;
+  max-width: 200px; /* Prevenção para logos muito largas */
+  object-fit: contain;
+  opacity: 0.6; /* Levemente mais visível base */
+  filter: grayscale(100%);
+  transition: all 0.3s ease;
+}
+
+.logo-cloud__item:hover img {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* Progressive Blur Overlays - Transição suave para o fundo */
+.logo-cloud::before,
+.logo-cloud::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.logo-cloud::before {
+  left: 0;
+  background: linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.logo-cloud::after {
+  right: 0;
+  background: linear-gradient(to left, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 40px));
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .logo-cloud {
+    padding: 2rem 0;
+  }
+  .logo-cloud__slider {
+    gap: 40px;
+    animation-duration: 25s;
+  }
+  .logo-cloud__item {
+    height: 40px; /* Aumentado de 18px para 40px no responsivo */
+  }
+  .logo-cloud::before,
+  .logo-cloud::after {
+    width: 80px;
+  }
+}

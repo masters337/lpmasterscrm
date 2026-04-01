@@ -1,0 +1,153 @@
+/* ── IA Modes Section ────────────────────────────────── */
+.ia-modes {
+  background: var(--gradient-dark);
+  color: var(--text-on-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Orbe de luz de fundo - bem sutil apenas para quebrar o preto absoluto */
+.ia-modes::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -8%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, hsla(195, 90%, 65%, 0.03) 0%, transparent 65%);
+  pointer-events: none;
+}
+.ia-modes::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: -5%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, hsla(210, 85%, 60%, 0.03) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.ia-modes h2 { color: #FFFFFF; }
+
+.ia-modes__sub {
+  font-size: 1.02rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.ia-modes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Todos os cards iguais, fundo escuro neutro premium ── */
+.ia-modes__card {
+  text-align: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 1.5rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.ia-modes__card:hover {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 40px rgba(47, 199, 247, 0.05) !important;
+  transform: translateY(-4px);
+}
+
+/* ── Ícone Phosphor preenchido / fundo branco e ícone escuro ── */
+.ia-modes__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF; /* Fundo preenchido B2B */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.35rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.ia-modes__icon i {
+  font-size: 1.85rem;
+  color: var(--blue-deep); /* Ícone escuro/profundo, contrastando com o fundo branco */
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  line-height: 1;
+  display: flex;
+}
+
+.ia-modes__card:hover .ia-modes__icon {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(47, 199, 247, 0.4);
+}
+
+.ia-modes__card:hover .ia-modes__icon i {
+  transform: rotate(5deg) scale(1.05);
+}
+
+.ia-modes__card h3 {
+  color: #FFFFFF;
+  margin-bottom: 0.65rem;
+  font-size: 1.15rem;
+}
+
+.ia-modes__card p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  /* Keep 3 columns — just scale down padding and type */
+  .ia-modes__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+  }
+  .ia-modes__card {
+    padding: 1.25rem 0.65rem;
+  }
+  .ia-modes__card h3 {
+    font-size: 0.92rem;
+  }
+  .ia-modes__card p {
+    font-size: 0.74rem;
+    line-height: 1.55;
+  }
+  .ia-modes__icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0.85rem;
+  }
+  .ia-modes__icon i {
+    font-size: 1.35rem;
+  }
+  .ia-modes__card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .ia-modes__grid {
+    gap: 0.4rem;
+  }
+  .ia-modes__card {
+    padding: 1rem 0.4rem;
+  }
+  .ia-modes__card h3 {
+    font-size: 0.82rem;
+  }
+  .ia-modes__card p {
+    font-size: 0.68rem;
+  }
+}
